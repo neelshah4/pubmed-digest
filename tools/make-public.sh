@@ -8,9 +8,8 @@
 # Both are rewritten to the GitHub noreply address, matching the convention used
 # for the other public repos under this account.
 #
-# The needle is assembled from parts below rather than written out, so this
-# script does not itself contain the string it is scrubbing. An earlier version
-# did, and its own verification step then found itself and failed.
+# The address to scrub is read from SCRUB_EMAIL so this public script does not
+# carry it, whole or in parts. Run as: SCRUB_EMAIL=<address> tools/make-public.sh
 #
 # THIS REWRITES HISTORY AND REQUIRES A FORCE PUSH. It is safe here only because
 # the repository is new and has no other clones. Read it before running it.
@@ -18,8 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 NOREPLY="neelshah4@users.noreply.github.com"
-LOCAL="neels31"; DOMAIN="gmail.com"
-NEEDLE="${LOCAL}@${DOMAIN}"
+NEEDLE="${SCRUB_EMAIL:?Set SCRUB_EMAIL to the address to scrub}"
 REPLACE="pubmed-digest@users.noreply.github.com"
 
 if [ -n "$(git status --porcelain)" ]; then
